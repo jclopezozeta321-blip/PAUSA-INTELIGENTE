@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | Plataforma Inteligente de Información Nutricional</title>
+
+    <meta name="description"
+          content="Consulta información nutricional mediante código de barras y código QR">
+
+    <meta name="theme-color"
+          content="#16A34A">
+
+    <!--======================================================
+    GOOGLE FONTS
+    =======================================================-->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!--======================================================
+    BOOTSTRAP
+    =======================================================-->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!--======================================================
+    FONT AWESOME
+    =======================================================-->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!--======================================================
+    ANIMATE
+    =======================================================-->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!--======================================================
+    CHART JS
+    =======================================================-->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!--======================================================
+    SHEET JS
+    =======================================================-->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!--======================================================
+    HTML5 QR
+    =======================================================-->
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!--======================================================
+    SWEET ALERT
+    =======================================================-->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!--======================================================
+    CSS
+    =======================================================-->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<!--======================================================
+LOADER
+=======================================================-->
+
+<div id="loader">
+
+    <div class="loader-box">
+
+        <img src="assets/img/logo.png"
+             alt="Logo">
+
+        <h1>NutriScan</h1>
+
+        <p>
+
+            Analizando información nutricional...
+
+        </p>
+
+        <div class="loader-progress">
+
+            <div class="loader-bar">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--======================================================
+SIDEBAR
+=======================================================-->
+
+<aside id="sidebar">
+
+    <div class="logo">
+
+        <img src="assets/img/logo.png">
+
+        <h2>
+
+            NutriScan
+
+        </h2>
+
+    </div>
+
+    <nav>
+
+        <ul>
+
+            <li>
+
+                <a href="#inicio">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Inicio
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#dashboard">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#productos">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Productos
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#comparador">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    Comparador
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#estadisticas">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Estadísticas
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#favoritos">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Favoritos
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#historial">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Historial
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#administrador">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                    Administrador
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#configuracion">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Configuración
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+</aside>
+
+<!--======================================================
+CONTENIDO
+=======================================================-->
+
+<main id="contenido">
+
+<header>
+
+<button id="btnMenu">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1>
+
+NutriScan
+
+</h1>
+
+<div class="header-right">
+
+<button id="btnModoOscuro">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+<button id="btnUsuario">
+
+<i class="fa-solid fa-user"></i>
+
+</button>
+
+</div>
+
+</header>
+
+<!--======================================================
+INICIO
+=======================================================-->
+
+<section id="inicio">
+
+<div class="hero">
+
+<div class="hero-text">
+
+<h2>
+
+Consulta la calidad nutricional de los alimentos
+
+</h2>
+
+<p>
+
+Escanea un código de barras o busca uno de los 34 productos registrados en la base de datos.
+
+</p>
+
+<div class="hero-search">
+
+<input
+
+type="text"
+
+id="txtBuscar"
+
+placeholder="Buscar producto, marca o categoría...">
+
+<button id="btnBuscar">
+
+<i class="fa-solid fa-search"></i>
+
+Buscar
+
+</button>
+
+</div>
+
+<div class="hero-buttons">
+
+<button id="btnScanner">
+
+<i class="fa-solid fa-barcode"></i>
+
+Escanear Código
+
+</button>
+
+<button id="btnQR">
+
+<i class="fa-solid fa-qrcode"></i>
+
+Escanear QR
+
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img
+
+src="assets/img/banner.png"
+
+alt="Nutrición">
+
+</div>
+
+</div>
+
+</section>
+
+<!--======================================================
+CONTINÚA EN LA PARTE 2
+=======================================================-->
+<!--======================================================
+DASHBOARD
+=======================================================-->
+
+<section id="dashboard" class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Dashboard Nutricional
+
+        </h2>
+
+        <p>
+
+            Resumen general de los 34 productos registrados.
+
+        </p>
+
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-box"></i>
+
+            <h3 id="totalProductos">
+
+                34
+
+            </h3>
+
+            <span>
+
+                Productos
+
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-heart-circle-check"></i>
+
+            <h3 id="productosSaludables">
+
+                0
+
+            </h3>
+
+            <span>
+
+                Saludables
+
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-circle-half-stroke"></i>
+
+            <h3 id="productosModerados">
+
+                0
+
+            </h3>
+
+            <span>
+
+                Moderados
+
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <h3 id="productosNoSaludables">
+
+                0
+
+            </h3>
+
+            <span>
+
+                No Saludables
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+
+            <h3>
+
+                Productos por Categoría
+
+            </h3>
+
+            <canvas id="chartCategorias"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>
+
+                Semáforo Nutricional
+
+            </h3>
+
+            <canvas id="chartSemaforo"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>
+
+                Promedio Nutricional
+
+            </h3>
+
+            <canvas id="chartRadar"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>
+
+                Distribución General
+
+            </h3>
+
+            <canvas id="chartDona"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+PRODUCTOS
+=======================================================-->
+
+<section id="productos" class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Base de Productos
+
+        </h2>
+
+        <p>
+
+            Los 34 productos del archivo Excel aparecerán aquí automáticamente.
+
+        </p>
+
+    </div>
+
+    <div class="toolbar">
+
+        <input
+
+            id="buscarProducto"
+
+            type="text"
+
+            placeholder="Buscar por producto, marca, categoría o código de barras...">
+
+        <select id="filtroCategoria">
+
+            <option value="">
+
+                Todas las categorías
+
+            </option>
+
+        </select>
+
+        <select id="filtroMarca">
+
+            <option value="">
+
+                Todas las marcas
+
+            </option>
+
+        </select>
+
+        <select id="filtroSemaforo">
+
+            <option value="">
+
+                Todo
+
+            </option>
+
+            <option value="VERDE">
+
+                🟢 Saludable
+
+            </option>
+
+            <option value="AMARILLO">
+
+                🟡 Moderado
+
+            </option>
+
+            <option value="ROJO">
+
+                🔴 No saludable
+
+            </option>
+
+        </select>
+
+    </div>
+
+    <div id="contenedorProductos"
+
+         class="productos-grid">
+
+    </div>
+
+</section>
+
+<!--======================================================
+DETALLE DEL PRODUCTO
+=======================================================-->
+
+<section id="detalleProducto"
+
+         class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Información Nutricional
+
+        </h2>
+
+    </div>
+
+    <div class="detalle-grid">
+
+        <div class="detalle-imagen">
+
+            <img
+
+                id="imgProducto"
+
+                src="assets/img/no-image.png"
+
+                alt="Producto">
+
+        </div>
+
+        <div class="detalle-info">
+
+            <h2 id="nombreProducto">
+
+                Seleccione un producto
+
+            </h2>
+
+            <span id="marcaProducto">
+
+                Marca
+
+            </span>
+
+            <table>
+
+                <tbody>
+
+                    <tr>
+
+                        <th>Código de barras</th>
+
+                        <td id="codigoProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Categoría</th>
+
+                        <td id="categoriaProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Calorías</th>
+
+                        <td id="caloriasProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Azúcar</th>
+
+                        <td id="azucarProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Grasas Saturadas</th>
+
+                        <td id="grasasProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Sodio</th>
+
+                        <td id="sodioProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Proteínas</th>
+
+                        <td id="proteinasProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Fibra</th>
+
+                        <td id="fibraProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Puntuación</th>
+
+                        <td id="puntajeProducto"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Semáforo</th>
+
+                        <td id="semaforoProducto"></td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+CONTINÚA EN LA PARTE 3
+=======================================================-->
+<!--======================================================
+SEMÁFORO NUTRICIONAL
+=======================================================-->
+
+<section id="evaluacion" class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Evaluación Nutricional
+
+        </h2>
+
+        <p>
+
+            Resultado obtenido a partir de la información nutricional del producto.
+
+        </p>
+
+    </div>
+
+    <div class="semaforo-grid">
+
+        <div class="semaforo-card verde">
+
+            <div class="circle"></div>
+
+            <h3>Saludable</h3>
+
+            <span id="valorVerde">
+
+                0%
+
+            </span>
+
+        </div>
+
+        <div class="semaforo-card amarillo">
+
+            <div class="circle"></div>
+
+            <h3>Moderado</h3>
+
+            <span id="valorAmarillo">
+
+                0%
+
+            </span>
+
+        </div>
+
+        <div class="semaforo-card rojo">
+
+            <div class="circle"></div>
+
+            <h3>No Saludable</h3>
+
+            <span id="valorRojo">
+
+                0%
+
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+PORCENTAJES
+=======================================================-->
+
+<section id="porcentajes" class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Indicadores Nutricionales
+
+        </h2>
+
+    </div>
+
+    <div class="progress-grid">
+
+        <div class="progress-item">
+
+            <label>Calorías</label>
+
+            <div class="progress">
+
+                <div id="barraCalorias"
+                     class="progress-bar bg-danger">
+
+                    0%
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress-item">
+
+            <label>Azúcar</label>
+
+            <div class="progress">
+
+                <div id="barraAzucar"
+                     class="progress-bar bg-warning">
+
+                    0%
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress-item">
+
+            <label>Grasas Saturadas</label>
+
+            <div class="progress">
+
+                <div id="barraGrasas"
+                     class="progress-bar bg-primary">
+
+                    0%
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress-item">
+
+            <label>Sodio</label>
+
+            <div class="progress">
+
+                <div id="barraSodio"
+                     class="progress-bar bg-secondary">
+
+                    0%
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress-item">
+
+            <label>Proteínas</label>
+
+            <div class="progress">
+
+                <div id="barraProteinas"
+                     class="progress-bar bg-success">
+
+                    0%
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress-item">
+
+            <label>Fibra</label>
+
+            <div class="progress">
+
+                <div id="barraFibra"
+                     class="progress-bar bg-info">
+
+                    0%
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+RECOMENDACIONES
+=======================================================-->
+
+<section id="recomendaciones" class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Recomendaciones Nutricionales
+
+        </h2>
+
+    </div>
+
+    <div class="cards-recomendacion">
+
+        <div class="info-card">
+
+            <h3>
+
+                Beneficios
+
+            </h3>
+
+            <ul id="listaBeneficios">
+
+            </ul>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>
+
+                Aspectos a considerar
+
+            </h3>
+
+            <ul id="listaAspectos">
+
+            </ul>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>
+
+                Recomendaciones
+
+            </h3>
+
+            <ul id="listaRecomendaciones">
+
+            </ul>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>
+
+                Alternativas Saludables
+
+            </h3>
+
+            <ul id="listaAlternativas">
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+COMPARADOR
+=======================================================-->
+
+<section id="comparador" class="section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Comparador de Productos
+
+        </h2>
+
+        <p>
+
+            Compara cualquiera de los 34 productos registrados.
+
+        </p>
+
+    </div>
+
+    <div class="comparador-panel">
+
+        <div>
+
+            <label>
+
+                Producto A
+
+            </label>
+
+            <select id="productoA">
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Producto B
+
+            </label>
+
+            <select id="productoB">
+
+            </select>
+
+        </div>
+
+        <button id="btnComparar">
+
+            Comparar
+
+        </button>
+
+    </div>
+
+    <div class="comparacion-chart">
+
+        <canvas id="chartComparacion"></canvas>
+
+    </div>
+
+</section>
+
+<!--======================================================
+CONTINÚA EN LA PARTE 4
+=======================================================-->
+<!--======================================================
+FAVORITOS
+=======================================================-->
+
+<section id="favoritos" class="section">
+
+    <div class="section-header">
+
+        <h2>Productos Favoritos</h2>
+
+        <p>
+
+            Aquí aparecerán los productos que el usuario marque como favoritos.
+
+        </p>
+
+    </div>
+
+    <div id="contenedorFavoritos"
+         class="productos-grid">
+
+    </div>
+
+</section>
+
+<!--======================================================
+HISTORIAL
+=======================================================-->
+
+<section id="historial" class="section">
+
+    <div class="section-header">
+
+        <h2>Historial de Consultas</h2>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Fecha</th>
+
+                    <th>Producto</th>
+
+                    <th>Marca</th>
+
+                    <th>Categoría</th>
+
+                    <th>Puntaje</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaHistorial">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!--======================================================
+ADMINISTRADOR
+=======================================================-->
+
+<section id="administrador" class="section">
+
+    <div class="section-header">
+
+        <h2>Panel de Administración</h2>
+
+        <p>
+
+            Gestiona la base de datos de productos.
+
+        </p>
+
+    </div>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+
+            <i class="fa-solid fa-file-import"></i>
+
+            <h3>Importar Excel</h3>
+
+            <input
+                type="file"
+                id="archivoExcel"
+                accept=".xlsx,.xls">
+
+        </div>
+
+        <div class="admin-card">
+
+            <i class="fa-solid fa-plus"></i>
+
+            <h3>Nuevo Producto</h3>
+
+            <button id="btnNuevoProducto">
+
+                Agregar
+
+            </button>
+
+        </div>
+
+        <div class="admin-card">
+
+            <i class="fa-solid fa-pen"></i>
+
+            <h3>Editar Producto</h3>
+
+            <button id="btnEditarProducto">
+
+                Editar
+
+            </button>
+
+        </div>
+
+        <div class="admin-card">
+
+            <i class="fa-solid fa-trash"></i>
+
+            <h3>Eliminar Producto</h3>
+
+            <button id="btnEliminarProducto">
+
+                Eliminar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+CONFIGURACIÓN
+=======================================================-->
+
+<section id="configuracion" class="section">
+
+    <div class="section-header">
+
+        <h2>Configuración</h2>
+
+    </div>
+
+    <div class="config-grid">
+
+        <div class="config-card">
+
+            <label>
+
+                Tema
+
+            </label>
+
+            <select id="tema">
+
+                <option value="claro">
+
+                    Claro
+
+                </option>
+
+                <option value="oscuro">
+
+                    Oscuro
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="config-card">
+
+            <label>
+
+                Idioma
+
+            </label>
+
+            <select id="idioma">
+
+                <option>
+
+                    Español
+
+                </option>
+
+                <option>
+
+                    English
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="config-card">
+
+            <label>
+
+                Notificaciones
+
+            </label>
+
+            <input
+                type="checkbox"
+                checked>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--======================================================
+FOOTER
+=======================================================-->
+
+<footer>
+
+    <img
+        src="assets/img/logo.png"
+        alt="NutriScan">
+
+    <h3>
+
+        NutriScan
+
+    </h3>
+
+    <p>
+
+        Plataforma Inteligente de Información Nutricional.
+
+    </p>
+
+    <small>
+
+        © 2026 - Todos los derechos reservados.
+
+    </small>
+
+</footer>
+
+</main>
+
+<!--======================================================
+MODAL PRODUCTO
+=======================================================-->
+
+<div
+    class="modal fade"
+    id="modalProducto"
+    tabindex="-1">
+
+    <div class="modal-dialog modal-xl">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5>
+
+                    Información Nutricional
+
+                </h5>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div
+                class="modal-body"
+                id="contenidoModal">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--======================================================
+BOTÓN SUBIR
+=======================================================-->
+
+<button id="btnTop">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<!--======================================================
+BOOTSTRAP
+=======================================================-->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!--======================================================
+SCRIPT
+=======================================================-->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
